@@ -1,23 +1,21 @@
 
+const prompt = require("prompt-sync")()
+
 const alimentos = [
     {
         nome: "Arroz",
-        colheres: 2,
         limite: 2
     },
     {
         nome: "Feijão",
-        colheres: 2,
         limite: 2
     },
     {
         nome: "Farinha",
-        colheres: 1,
         limite: 1
     },
     {
         nome: "Mistura",
-        colheres: 1,
         limite: 1
     }
 ]
@@ -52,6 +50,10 @@ function classificarAlimento(nome) {
 let i = 0
 
 while (i < alimentos.length) {
+    alimentos[i].colheres = Number(
+        prompt(`Quantas colheres de ${alimentos[i].nome} você comeu? `)
+    )
+
     alimentos[i].resultado = verificarQuantidade(
         alimentos[i].colheres,
         alimentos[i].limite
